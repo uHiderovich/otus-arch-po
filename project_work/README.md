@@ -7,3 +7,5 @@
 - [Описание проблемы](./01-problem/README.md)
 - [Описание требований](./02-requirements/README.md)
 - [Описание решения](./03-solution/README.md)
+
+Исходники диаграмм: [diagrams](./diagrams/).

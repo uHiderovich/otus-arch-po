@@ -1,6 +1,6 @@
 # Разрешение спорного случая
 
-Изображение: [grade_dispute.png](./grade_dispute.png).
+Изображение: [grade_dispute.png](../../02-requirements/grade_dispute.png).
 
 ```plantuml
 @startuml

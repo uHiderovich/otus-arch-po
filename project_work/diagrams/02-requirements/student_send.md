@@ -1,6 +1,6 @@
 # Студент отправляет работу на проверку
 
-Воспроизведено по [student_send.png](./student_send.png). Содержание исходной схемы сохранено.
+Воспроизведено по [student_send.png](../../02-requirements/student_send.png). Содержание исходной схемы сохранено.
 
 ```plantuml
 @startuml

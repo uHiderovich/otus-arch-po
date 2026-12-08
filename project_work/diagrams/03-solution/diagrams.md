@@ -4,7 +4,7 @@
 
 ## Студент отправляет работу на проверку перед дедлайном
 
-Источник: `submission_sequence.png`.
+Источник: [submission_sequence.png](../../03-solution/submission_sequence.png).
 
 ```plantuml
 @startuml
@@ -96,7 +96,7 @@ end note
 
 ## Функциональная декомпозиция
 
-Источник: `functional_decomposition.png`.
+Источник: [functional_decomposition.png](../../03-solution/functional_decomposition.png).
 
 ```plantuml
 @startuml
@@ -141,7 +141,7 @@ Audit --> History : Запрос истории и пояснений
 
 ## Проверка работы во внешних сервисах
 
-Источник: `external_checks_sequence.png`.
+Источник: [external_checks_sequence.png](../../03-solution/external_checks_sequence.png).
 
 ```plantuml
 @startuml
@@ -189,7 +189,7 @@ end note
 
 ## Передача оценки в LMS
 
-Источник: `lms_grade_sequence.png`.
+Источник: [lms_grade_sequence.png](../../03-solution/lms_grade_sequence.png).
 
 ```plantuml
 @startuml
@@ -235,7 +235,7 @@ end note
 
 ## Автоматический повтор незавершённой проверки
 
-Источник: `retry_sequence.png`.
+Источник: [retry_sequence.png](../../03-solution/retry_sequence.png).
 
 ```plantuml
 @startuml

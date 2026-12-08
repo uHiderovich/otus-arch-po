@@ -1,6 +1,6 @@
 # Преподаватель меняет дедлайн и критерии
 
-Изображение: [assignment_update.png](./assignment_update.png).
+Изображение: [assignment_update.png](../../02-requirements/assignment_update.png).
 
 ```plantuml
 @startuml

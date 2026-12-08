@@ -1,6 +1,6 @@
 # Преподаватель отменяет задание
 
-Изображение: [assignment_cancellation.png](./assignment_cancellation.png).
+Изображение: [assignment_cancellation.png](../../02-requirements/assignment_cancellation.png).
 
 ```plantuml
 @startuml
