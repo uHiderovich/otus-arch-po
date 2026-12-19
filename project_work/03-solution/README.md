@@ -177,7 +177,7 @@ C4Container
   Rel(proxy, api, "Работа на проверку", "JSON/HTTPS")
   Rel(api, turnitin, "Отправка работы <br>для проверки на плагиат", "JSON/HTTPS")
   BiRel(api, lms, "Получение данных пользователя, <br>ролей и доступных курсов. <br>Передача итоговой оценки<br>", "JSON/HTTPS")
-  Rel(api, db, "Сохраняет попытку, <br>ставит её на проверку, <br>читает результат проверки, <br>усохраняет итоговую оценку<br><br>", "SQL/TCP")
+  Rel(api, db, "Сохраняет попытку, <br>ставит её на проверку, <br>читает результат проверки, <br>сохраняет итоговую оценку<br><br>", "SQL/TCP")
   Rel(api, files, "Загружает работы <br>и файлы критериев<br>", "S3 API/HTTPS")
   Rel(api, queue, "Публикует запрос <br>на отправку уведомлений <br>с результатом проверки<br>", "AMQP 0-9-1")
   Rel(notify, queue, "Получает запрос <br>на отправку уведомлений <br>с результатом проверки<br>", "AMQP 0-9-1")
@@ -199,7 +199,8 @@ C4Container
   UpdateRelStyle(notify, queue, $offsetX="-80", $offsetY="30")
   UpdateRelStyle(api, db, $offsetX="-80", $offsetY="160")
   UpdateRelStyle(api, files, $offsetX="-20", $offsetY="200")
-  UpdateRelStyle(api, lms, $offsetX="20", $offsetY="20")
+  UpdateRelStyle(api, lms, $offsetX="-100", $offsetY="20")
+  UpdateRelStyle(api, turnitin, $offsetX="-20", $offsetY="60")
 ```
 
 Диаграмма показывает приложения системы, хранилища и взаимодействие с внешними сервисами. Функциональные модули управления заданиями, проверки решений и истории входят в Backend API.
