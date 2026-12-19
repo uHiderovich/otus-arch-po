@@ -85,13 +85,12 @@ C4Context
   title Контекстная диаграмма системы
   UpdateLayoutConfig($c4ShapeInRow="3")
 
-      Person(auditor, "Аудитор", "Сотрудник с доступом к отчётам и истории проверок")
+  Person(auditor, "Аудитор", "Сотрудник с доступом к отчётам и истории проверок")
 
   Person(student, "Студент", "Учащийся университета")
   Person(teacher, "Преподаватель", "Проверяет работу студентов, выставлят дедлайны, определяет критерии оценки работы")
 
   Person_Ext(regulator, "Государственный орган", "Проводит аудит оценок раз в период")
-
 
   System(check, "Сервис проверки", "Автоматический сервис проверки работ студентов")
 
@@ -103,12 +102,20 @@ C4Context
 
   BiRel(student, check, "Студент отправляет работу <br>на проверку и получает <br>разультат проверки работы")
   Rel(teacher, check, "Задает дедлайны, <br>критерии оценки")
-  Rel(teacher, lms, "Выставляет/корректирует оценку")
+  Rel(teacher, lms, "Выставляет/корректирует <br>оценку")
   BiRel(check, turnitin, "Отправляет работу студента <br>для проверки на плагиат <br>и получает % совпадения <br>с другими работами")
   BiRel(check, lms, "Передаёт оценку в LMS. <br>Получает сведения <br>о ручных корректировках")
   Rel(check, email, "Запрашивает отправку <br>Email-уведомлений")
   Rel(auditor, check, "Запрашивает отчёт")
-  Rel(auditor, regulator, "Предоставляет отчёт для аудита")
+  Rel(auditor, regulator, "Предоставляет отчёт <br>для аудита")
+
+  UpdateRelStyle(auditor, regulator, $offsetX="-60", $offsetY="0")
+  UpdateRelStyle(auditor, check, $offsetX="-80", $offsetY="0")
+  UpdateRelStyle(student, check, $offsetX="-80", $offsetY="0")
+  UpdateRelStyle(teacher, lms, $offsetX="-70", $offsetY="0")
+  UpdateRelStyle(check, turnitin, $offsetX="-80", $offsetY="20")
+  UpdateRelStyle(check, email, $offsetX="-70", $offsetY="20")
+  UpdateRelStyle(check, lms, $offsetX="-70", $offsetY="20")
 ```
 
 Система принимает работы студентов, выполняет проверки, рассчитывает оценки и хранит историю. Задания, дедлайны и критерии преподаватель настраивает в системе проверки.
