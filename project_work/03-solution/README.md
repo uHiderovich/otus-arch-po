@@ -137,8 +137,6 @@ C4Context
 
 ## Диаграмма контейнеров
 
-![Диаграмма контейнеров](./containers.png)
-
 ```mermaid
 C4Container
   title Диаграмма контейнеров
