@@ -116,7 +116,7 @@ actor "Аудитор" as Auditor
 
 component "Управление\nзаданиями" as Tasks
 component "Проверка\nрешений" as Check
-component "Проверка работы\nв сторонних сервисах" as External
+component "Сторонние сервисы" as External
 component "Управление\nисторией" as History
 component "Аудит\nрезультатов" as Audit
 
