@@ -226,6 +226,85 @@ C4Container
 
 ![Диаграмма развёртывания](./deployment.png)
 
+```mermaid
+C4Deployment
+  title Диаграмма развёртывания
+
+  Deployment_Node(browser, "Браузер пользователя", "Chrome, Firefox, Safari, Edge") {
+    Container(spa, "Web-приложение", "SPA", "Загрузка работ, настройка заданий и просмотр результатов")
+  }
+
+  Boundary(external, "Внешние системы") {
+    System_Ext(lms, "LMS", "Вход и передача оценок")
+    System_Ext(turnitin, "TurnItIn", "Проверка на плагиат")
+    System_Ext(email, "Сервис отправки Email", "Отправка писем")
+  }
+
+  Deployment_Node(app, "Сервер приложений", "Linux") {
+    Deployment_Node(webDocker, "Web Server Container", "Docker Container") {
+      Deployment_Node(webNode, "Web Server", "Node.js") {
+        Container(proxy, "Веб-сервер и обратный прокси", "Node.js", "Выдаёт HTML, JavaScript и CSS. Передаёт API-запросы в Backend API")
+      }
+    }
+    Deployment_Node(apiDocker, "Контейнер Backend API", "Docker Container") {
+      Deployment_Node(apiJvm, "JVM", "Java") {
+        Container(api, "Backend API", "Java", "HTTP и фоновые обработчики")
+      }
+    }
+    Deployment_Node(notifyDocker, "Контейнер сервиса уведомлений", "Docker Container") {
+      Deployment_Node(notifyJvm, "JVM", "Java") {
+        Container(notify, "Сервис уведомлений", "Java", "Получает сообщения из RabbitMQ")
+      }
+    }
+    Deployment_Node(mqDocker, "Контейнер для брокера сообщений", "Docker Container") {
+      Deployment_Node(mqNode, "RabbitMQ", "RabbitMQ") {
+        ContainerQueue(queue, "Очередь уведомлений", "RabbitMQ", "Сообщения для отправки уведомлений")
+      }
+    }
+  }
+
+  Deployment_Node(data, "Сервер баз данных", "Linux") {
+    Deployment_Node(dbDocker, "Контейнер для базы данных", "Docker Container") {
+      Deployment_Node(dbNode, "Сервер базы данных", "PostgreSQL") {
+        ContainerDb(db, "База данных системы", "PostgreSQL", "Задания, попытки, результаты и оценки")
+      }
+    }
+    Deployment_Node(filesDocker, "Контейнер хранилища файлов", "Docker Container") {
+      Deployment_Node(filesNode, "Сервер для хранения файлов", "S3 Store") {
+        ContainerDb(files, "Файловое хранилище", "S3 Store", "Работы, критерии и логи")
+      }
+    }
+  }
+
+  Deployment_Node(check, "Сервер для проверки работ", "Linux") {
+    Container(dispatcher, "Диспетчер проверок — 1 экземпляр", "Java", "Получает задания из PostgreSQL. Подготавливает файлы, запускает до пяти контейнеров одновременно, следит за временем выполнения и сохраняет результаты")
+    Deployment_Node(systemd, "Контроль работоспособности", "Infrastructure Node: systemd") {
+      Container(systemdUnit, "systemd", "systemd", "Следит за диспетчером и перезапускает его при сбое")
+    }
+    Deployment_Node(docker, "Среда запуска контейнеров", "Docker Engine", "Создаёт, запускает и останавливает контейнеры по командам диспетчера") {
+      Deployment_Node(workers, "Среды выполнения работ", "Docker, от 0 до 5 одновременно") {
+        Container(worker, "Воркер проверки", "Образ со средой выполнения нужного языка", "Запускает код студента и тесты по заданным критериям. Формирует результат проверки и лог. Образ выбирается диспетчером по настройкам задания")
+      }
+    }
+  }
+
+  Rel(browser, lms, "SSO/REST/HTTPS")
+  Rel(spa, proxy, "HTTPS")
+  Rel(proxy, api, "REST/HTTPS")
+  Rel(api, lms, "Вход и передача оценок")
+  Rel(api, turnitin, "Проверка на плагиат")
+  Rel(api, db, "SQL/TCP")
+  Rel(api, files, "S3 API/HTTPS")
+  Rel(api, queue, "AMQP 0-9-1")
+  Rel(queue, notify, "AMQP 0-9-1")
+  Rel(notify, email, "REST/HTTPS")
+  Rel(dispatcher, db, "SQL/TCP")
+  Rel(dispatcher, files, "S3 API/HTTPS")
+  Rel(dispatcher, docker, "Создаёт, запускает и удаляет контейнеры", "Docker API")
+  BiRel(dispatcher, worker, "Передаёт файлы и параметры, получает результат")
+  Rel(systemdUnit, dispatcher, "Запускает и перезапускает")
+```
+
 Предварительно система размещается на трёх Linux-серверах:
 
 - **Сервер приложений:** веб-сервер, Backend API, сервис уведомлений и RabbitMQ в отдельных Docker-контейнерах.
