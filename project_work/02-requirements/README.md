@@ -136,17 +136,68 @@ sequenceDiagram
   Check-->>Teacher: Задание сохранено
 ```
 
-**Преподаватель меняет дедлайн и критерии**
+```mermaid
+sequenceDiagram
+  title Преподаватель меняет дедлайн и критерии
 
-![Изменение дедлайна и критериев](./assignment_update.png)
+  participant Teacher as Преподаватель
+  participant Check as Сервис проверки
+  participant Student as Студент
 
-**Преподаватель отменяет задание**
+  Teacher->>Check: Меняет дедлайн и критерии
+  Check->>Check: Сохранить новый дедлайн <br>и создать новую версию критериев
+  Check->>Student: Уведомление об изменении дедлайна
+  Check->>Student: Уведомление об изменении критериев
+  Note over Check,Student: Новые попытки используют актуальную <br>версию критериев. Уже принятые попытки <br>продолжают проверяться по закреплённой версии.
+```
 
-![Отмена задания](./assignment_cancellation.png)
+```mermaid
+sequenceDiagram
+  title Преподаватель отменяет задание
 
-**Разрешение спорного случая**
+  participant Teacher as Преподаватель
+  participant Check as Сервис проверки
+  participant Student as Студент
+  participant LMS as LMS
 
-![Разрешение спорного случая](./grade_dispute.png)
+  Teacher->>Check: Отменяет задание
+  Check->>Check: Пометить текущую версию <br>задания как отменённую
+  Check->>Student: Уведомление об отмене задания
+
+  opt Есть работы на проверке
+    Check->>Check: Завершить начатые проверки
+    Check->>Check: Сохранить результаты в системе проверки
+  end
+
+  Note over Check,LMS: Перед отправкой оценки система проверяет,<br>отменено ли задание. Оценка по отменённому<br>заданию в LMS не передаётся.
+```
+
+```mermaid
+sequenceDiagram
+  title Разрешение спорного случая
+
+  participant Student as Студент
+  participant Teacher as Преподаватель
+  participant LMS as LMS
+  participant Check as Сервис проверки
+
+  Student->>Teacher: Оспаривает оценку
+
+  opt Преподаватель решил изменить оценку
+    Teacher->>LMS: Меняет оценку за задание
+
+    opt Сведения об изменении доступны системе проверки
+      LMS-->>Check: Сведения об изменении оценки
+      Check->>Check: Обновить отображаемую оценку по данным LMS
+      Check->>Check: Сохранить изменение в истории
+    end
+  end
+
+  Note over LMS,Check: Способ получения изменений из LMS требует уточнения.<br>Автор, дата и причина изменения сохраняются,<br>если LMS предоставляет эти сведения.
+
+  Student->>Check: Открывает результаты задания
+  Check-->>Student: Последняя полученная оценка из LMS
+```
 
 ### UC5. Преподаватель выставляет или корректирует оценку в LMS
 Преподаватель в LMS и выставляет или меняет оценку.
