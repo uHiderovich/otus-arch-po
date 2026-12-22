@@ -59,8 +59,6 @@ C4Container
   }
 
   Container(proxy, "Веб-сервер и обратный прокси", "nginx", "Выдаёт файлы приложения, передаёт API-запросы в Backend API, завершает HTTPS")
-  ContainerQueue(queue, "Очередь уведомлений", "RabbitMQ", "Уведомления для студентов")
-  Container(notify, "Уведомления", "Java", "Отправка уведомлений с результатом проверки работы, об окончании проверки работы, приближении окончания дедлайна и т.п. на Email")
   Container(api, "Backend API", "Java", "Авторизация, отправка работ на проверку, управление заданиями, управление историей, взаимодействия с внешними сервисами, отправка оценки в LMS")
 
   Boundary(checking, "Проверка работы") {
@@ -82,9 +80,7 @@ C4Container
   BiRel(api, lms, "Получение данных пользователя, <br>ролей и доступных курсов. <br>Передача итоговой оценки<br>", "JSON/HTTPS")
   Rel(api, db, "Сохраняет попытку, <br>ставит её на проверку, <br>читает результат проверки, <br>сохраняет итоговую оценку<br><br>", "SQL/TCP")
   Rel(api, files, "Загружает работы <br>и файлы критериев<br>", "S3 API/HTTPS")
-  Rel(api, queue, "Публикует запрос <br>на отправку уведомлений <br>с результатом проверки<br>", "AMQP 0-9-1")
-  Rel(notify, queue, "Получает запрос <br>на отправку уведомлений <br>с результатом проверки<br>", "AMQP 0-9-1")
-  Rel(notify, email, "Отправка письма", "JSON/HTTPS")
+  Rel(api, email, "Отправка письма", "JSON/HTTPS")
   Rel(dispatcher, db, "Забирает задание, <br>сохраняет результат проверки", "SQL/TCP")
   Rel(dispatcher, files, "Читает код и файлы критериев", "S3 API/HTTPS")
   BiRel(dispatcher, worker, "Передаёт файлы и параметры, <br>получает результат")
@@ -94,12 +90,10 @@ C4Container
   UpdateRelStyle(dispatcher, files, $offsetX="-40", $offsetY="-30")
   UpdateRelStyle(proxy, api, $offsetX="-60", $offsetY="-20")
   UpdateRelStyle(spa, proxy, $offsetX="-60", $offsetY="-20")
-  UpdateRelStyle(api, queue, $offsetX="-80", $offsetY="-10")
   UpdateRelStyle(spa, lms, $offsetX="-50", $offsetY="90")
-  UpdateRelStyle(notify, email, $offsetX="90", $offsetY="-120")
+  UpdateRelStyle(api, email, $offsetX="90", $offsetY="-120")
   UpdateRelStyle(student, spa, $offsetX="-30", $offsetY="-20")
   UpdateRelStyle(teacher, spa, $offsetX="-50", $offsetY="-30")
-  UpdateRelStyle(notify, queue, $offsetX="-80", $offsetY="30")
   UpdateRelStyle(api, db, $offsetX="-80", $offsetY="160")
   UpdateRelStyle(api, files, $offsetX="-20", $offsetY="200")
   UpdateRelStyle(api, lms, $offsetX="-100", $offsetY="20")
@@ -131,16 +125,6 @@ C4Deployment
     Deployment_Node(apiDocker, "Контейнер Backend API", "Docker Container") {
       Deployment_Node(apiJvm, "JVM", "Java") {
         Container(api, "Backend API", "Java", "HTTP и фоновые обработчики")
-      }
-    }
-    Deployment_Node(notifyDocker, "Контейнер сервиса уведомлений", "Docker Container") {
-      Deployment_Node(notifyJvm, "JVM", "Java") {
-        Container(notify, "Сервис уведомлений", "Java", "Получает сообщения из RabbitMQ")
-      }
-    }
-    Deployment_Node(mqDocker, "Контейнер для брокера сообщений", "Docker Container") {
-      Deployment_Node(mqNode, "RabbitMQ", "RabbitMQ") {
-        ContainerQueue(queue, "Очередь уведомлений", "RabbitMQ", "Сообщения для отправки уведомлений")
       }
     }
   }
@@ -177,9 +161,7 @@ C4Deployment
   Rel(api, turnitin, "Проверка на плагиат")
   Rel(api, db, "SQL/TCP")
   Rel(api, files, "S3 API/HTTPS")
-  Rel(api, queue, "AMQP 0-9-1")
-  Rel(queue, notify, "AMQP 0-9-1")
-  Rel(notify, email, "REST/HTTPS")
+  Rel(api, email, "REST/HTTPS")
   Rel(dispatcher, db, "SQL/TCP")
   Rel(dispatcher, files, "S3 API/HTTPS")
   Rel(dispatcher, docker, "Создаёт, запускает и удаляет контейнеры", "Docker API")
