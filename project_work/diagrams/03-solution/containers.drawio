@@ -1,10 +1,10 @@
 <mxfile host="65bd71144e">
     <diagram name="Страница-1" id="iX1ELWM7P9YLSoFkqlSH">
-        <mxGraphModel dx="762" dy="706" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1043" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <object placeholders="1" c4Name="LMS" c4Type="Exturnal Software System" c4Description="Используется для аунтификации, авторизации, фиксации результата проверки" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="49llKPbM_PvlJ7I_BBks-1">
+                <object placeholders="1" c4Name="LMS" c4Type="External Software System" c4Description="Используется для аутентификации, авторизации, фиксации результата проверки" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="49llKPbM_PvlJ7I_BBks-1">
                     <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
                         <mxGeometry height="120" width="240" x="320" y="830" as="geometry"/>
                     </mxCell>
@@ -19,7 +19,7 @@
                         <mxGeometry height="180" width="200" x="1700" y="520" as="geometry"/>
                     </mxCell>
                 </object>
-                <object placeholders="1" c4Name="Уведомления" c4Type="Container" c4Technology="Java" c4Description="Отправлка уведомления с результатом проверки работы, об окончании проверки работы, приближении окончания дедлайна и тп на Email" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="6">
+                <object placeholders="1" c4Name="Уведомления" c4Type="Container" c4Technology="Java" c4Description="Отправка уведомлений с результатом проверки работы, об окончании проверки работы, приближении окончания дедлайна и тп на Email" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="6">
                     <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
                         <mxGeometry height="120" width="240" x="1948" y="1150" as="geometry"/>
                     </mxCell>
@@ -39,17 +39,17 @@
                         <mxGeometry height="1120" width="1370" x="870" y="760" as="geometry"/>
                     </mxCell>
                 </object>
-                <object placeholders="1" c4Name="TurnItIn" c4Type="Exturnal Software System" c4Description="Сервис проверки на плагиат" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="11">
+                <object placeholders="1" c4Name="TurnItIn" c4Type="External Software System" c4Description="Сервис проверки на плагиат" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="11">
                     <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
                         <mxGeometry height="120" width="240" x="320" y="1150" as="geometry"/>
                     </mxCell>
                 </object>
-                <object placeholders="1" c4Name="Backend API" c4Type="Container" c4Technology="Java" c4Description="Авторизация,&#xa;отправка работ на проверку,&lt;br&gt; управление заданиями,&#xa;управление историей,&#xa;взаимодействия с внешними сервисами,&#xa;отправка оценки в LMS" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="12">
+                <object placeholders="1" c4Name="Backend API" c4Type="Container" c4Technology="Java" c4Description="HTTP и фоновые обработчики.&#xa;Принимает попытку и ставит её в очередь.&#xa;Берёт результаты диспетчера и TurnItIn,&#xa;считает зачёт и передаёт оценку в LMS." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="12">
                     <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
                         <mxGeometry height="120" width="240" x="970" y="1150" as="geometry"/>
                     </mxCell>
                 </object>
-                <object placeholders="1" c4Name="Диспетчер проверок" c4Type="Container" c4Technology="Java" c4Description="Получает задания из PostgreSQL. Подготавливает файлы, запускает до пяти контейнеров одновременно, следит за временем выполнения и сохраняет результаты" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="13">
+                <object placeholders="1" c4Name="Диспетчер проверок" c4Type="Container" c4Technology="Java" c4Description="Получает задания из PostgreSQL.&#xa;Подготавливает файлы, запускает воркеры и сохраняет результаты проверки." label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="13">
                     <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
                         <mxGeometry height="120" width="240" x="1948" y="1500" as="geometry"/>
                     </mxCell>
@@ -169,15 +169,15 @@
                         </mxGeometry>
                     </mxCell>
                 </object>
-                <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="Получение данных пользователя, &#xa;ролей и доступных курсов.&#xa;Передача итоговой оценки." label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="34">
-                    <mxCell edge="1" parent="1" source="12" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=blockThin;startFill=1;" target="49llKPbM_PvlJ7I_BBks-1">
+                <object placeholders="1" c4Type="Relationship" c4Technology="JSON/HTTPS" c4Description="Проверяет вход и роль. Передаёт оценку. &#xa;Запрашивает сведения о корректировках" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center&quot;&gt;[%c4Technology%]&lt;/div&gt;&lt;/div&gt;" id="34">
+                    <mxCell edge="1" parent="1" source="12" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=none;startFill=0;" target="49llKPbM_PvlJ7I_BBks-1">
                         <mxGeometry relative="1" width="240" as="geometry">
                             <mxPoint x="680" y="1060" as="sourcePoint"/>
                             <mxPoint x="920" y="1060" as="targetPoint"/>
                         </mxGeometry>
                     </mxCell>
                 </object>
-                <object placeholders="1" c4Name="Сервис отправки Email" c4Type="Exturnal Software System" c4Description="Сервис отправки E-mail" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="35">
+                <object placeholders="1" c4Name="Сервис отправки Email" c4Type="External Software System" c4Description="Сервис отправки E-mail" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px&quot;&gt;&lt;font color=&quot;#cccccc&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="35">
                     <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;metaEdit=1;resizable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
                         <mxGeometry height="120" width="240" x="1948" y="580" as="geometry"/>
                     </mxCell>
@@ -222,7 +222,7 @@
                         <mxGeometry height="180" width="200" x="1400" y="520" as="geometry"/>
                     </mxCell>
                 </object>
-                <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="Выгружает очёт за период &lt;br&gt;или по конкретному студенту" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;" id="AHblDInuA6FfpE2lMxJ2-39">
+                <object placeholders="1" c4Type="Relationship" c4Technology="" c4Description="Выгружает отчёт за период &lt;br&gt;или по конкретному студенту" label="&lt;div style=&quot;text-align: left&quot;&gt;&lt;div style=&quot;text-align: center&quot;&gt;&lt;b&gt;%c4Description%&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;" id="AHblDInuA6FfpE2lMxJ2-39">
                     <mxCell edge="1" parent="1" source="AHblDInuA6FfpE2lMxJ2-37" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;metaEdit=1;endSize=14;startSize=14;jumpStyle=arc;jumpSize=16;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="9">
                         <mxGeometry relative="1" width="240" x="-0.2727" as="geometry">
                             <mxPoint as="offset"/>
@@ -231,24 +231,24 @@
                         </mxGeometry>
                     </mxCell>
                 </object>
-                <object placeholders="1" c4Name="Диаграмма контейнеров системы" c4Type="ContainerScopeBoundary" c4Description="Взаимодействие системы проверки с Диаграмма показывает, из каких приложений и хранилищ состоит система проверки и с какими внешними сервисами они связаны. Пользователи работают через веб-приложение. Backend API принимает работы, хранит попытки и результаты, отправляет решение в TurnItIn и передаёт оценку в LMS. Код студента выполняет диспетчер во временном контейнере. Уведомления уходят через очередь и сервис отправки Email." label="&lt;font style=&quot;font-size: 16px; font-weight: 600&quot;&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Description%&lt;/div&gt;" id="AHblDInuA6FfpE2lMxJ2-40">
+                <object placeholders="1" c4Name="Диаграмма контейнеров системы" c4Type="ContainerScopeBoundary" c4Description="Диаграмма показывает, из каких приложений и хранилищ состоит система проверки и с какими внешними сервисами они связаны. Пользователи работают через веб-приложение. Backend API принимает попытку и ставит её в очередь. Диспетчер запускает воркеры и сохраняет результаты проверки. Backend API берёт эти результаты и отчёт TurnItIn, считает зачёт и передаёт оценку в LMS. Уведомления уходят через очередь и сервис отправки Email." label="&lt;font style=&quot;font-size: 16px; font-weight: 600&quot;&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Name%&lt;/div&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;%c4Description%&lt;/div&gt;" id="AHblDInuA6FfpE2lMxJ2-40">
                     <mxCell parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;metaEdit=1;allowArrows=0;resizable=1;rotatable=0;connectable=0;recursiveResize=0;expand=0;pointerEvents=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
-                        <mxGeometry height="120" width="630" x="380" y="2160" as="geometry"/>
+                        <mxGeometry height="110" width="630" x="380" y="2160" as="geometry"/>
                     </mxCell>
                 </object>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-60" parent="1" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fontSize=16;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontColor=#4D4D4D;fontStyle=1;spacingLeft=6;spacing=0;resizable=0;" value="Legend" vertex="1">
-                    <mxGeometry height="250" width="270" x="380" y="1890" as="geometry"/>
+                    <mxGeometry height="260" width="270" x="380" y="1890" as="geometry"/>
                 </mxCell>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-61" parent="AHblDInuA6FfpE2lMxJ2-60" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" value="" vertex="1">
-                    <mxGeometry height="30" width="270" y="30" as="geometry"/>
+                    <mxGeometry height="40" width="270" y="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="AHblDInuA6FfpE2lMxJ2-62" parent="AHblDInuA6FfpE2lMxJ2-61" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#083F75;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=12;align=left;fontColor=#FFFFFF;gradientColor=none;spacingLeft=10;spacingRight=4;" value="&lt;strong class=&quot;ui-16yb5cb&quot;&gt;Person&lt;/strong&gt; — студент и преподаватель." vertex="1">
-                    <mxGeometry height="30" width="270" as="geometry">
-                        <mxRectangle height="30" width="270" as="alternateBounds"/>
+                <mxCell id="AHblDInuA6FfpE2lMxJ2-62" parent="AHblDInuA6FfpE2lMxJ2-61" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#083F75;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=12;align=left;fontColor=#FFFFFF;gradientColor=none;spacingLeft=10;spacingRight=4;" value="&lt;strong class=&quot;ui-16yb5cb&quot;&gt;Person&lt;/strong&gt; — пользователь с непосредственным доступом к системе" vertex="1">
+                    <mxGeometry height="40" width="270" as="geometry">
+                        <mxRectangle height="40" width="270" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-65" parent="AHblDInuA6FfpE2lMxJ2-60" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" value="" vertex="1">
-                    <mxGeometry height="70" width="270" y="60" as="geometry"/>
+                    <mxGeometry height="70" width="270" y="70" as="geometry"/>
                 </mxCell>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-66" parent="AHblDInuA6FfpE2lMxJ2-65" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#23A2D9;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=12;align=left;fontColor=#FFFFFF;gradientColor=none;spacingLeft=10;spacingRight=4;" value="&lt;strong class=&quot;ui-16yb5cb&quot;&gt;Container&lt;/strong&gt; — веб-приложение, веб-сервер, Backend API, уведомления, воркер и диспетчер" vertex="1">
                     <mxGeometry height="70" width="270" as="geometry">
@@ -256,7 +256,7 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-67" parent="AHblDInuA6FfpE2lMxJ2-60" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" value="" vertex="1">
-                    <mxGeometry height="40" width="270" y="130" as="geometry"/>
+                    <mxGeometry height="40" width="270" y="140" as="geometry"/>
                 </mxCell>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-68" parent="AHblDInuA6FfpE2lMxJ2-67" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#23A2D9;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=12;align=left;fontColor=#FFFFFF;gradientColor=none;spacingLeft=10;spacingRight=4;" value="Container: database / queue&amp;nbsp;— PostgreSQL, S3, RabbitMQ" vertex="1">
                     <mxGeometry height="40" width="270" as="geometry">
@@ -264,7 +264,7 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-71" parent="AHblDInuA6FfpE2lMxJ2-60" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" value="" vertex="1">
-                    <mxGeometry height="40" width="270" y="170" as="geometry"/>
+                    <mxGeometry height="40" width="270" y="180" as="geometry"/>
                 </mxCell>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-72" parent="AHblDInuA6FfpE2lMxJ2-71" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#8C8496;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=12;align=left;fontColor=#FFFFFF;gradientColor=none;spacingLeft=10;spacingRight=4;" value="&lt;strong class=&quot;ui-16yb5cb&quot;&gt;External Software System&lt;/strong&gt; — LMS, TurnItIn и сервис отправки Email" vertex="1">
                     <mxGeometry height="40" width="270" as="geometry">
@@ -272,9 +272,9 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="AHblDInuA6FfpE2lMxJ2-102" parent="AHblDInuA6FfpE2lMxJ2-60" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;" value="" vertex="1">
-                    <mxGeometry height="40" width="270" y="210" as="geometry"/>
+                    <mxGeometry height="40" width="270" y="220" as="geometry"/>
                 </mxCell>
-                <mxCell id="AHblDInuA6FfpE2lMxJ2-103" parent="AHblDInuA6FfpE2lMxJ2-102" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=default;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=12;align=left;fontColor=#000000;gradientColor=none;spacingLeft=10;spacingRight=4;" value="&lt;strong class=&quot;ui-16yb5cb&quot;&gt;System boundary&lt;/strong&gt; — пунктирная рамка «Проверка работ студентов»" vertex="1">
+                <mxCell id="AHblDInuA6FfpE2lMxJ2-103" parent="AHblDInuA6FfpE2lMxJ2-102" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=#E6E6E6;top=0;left=0;bottom=0;right=0;pointerEvents=1;fontSize=12;align=left;fontColor=#000000;gradientColor=none;spacingLeft=10;spacingRight=4;" value="&lt;strong class=&quot;ui-16yb5cb&quot;&gt;System boundary&lt;/strong&gt; — пунктирная рамка «Проверка работ студентов»" vertex="1">
                     <mxGeometry height="40" width="270" as="geometry">
                         <mxRectangle height="40" width="270" as="alternateBounds"/>
                     </mxGeometry>
