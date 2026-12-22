@@ -69,8 +69,8 @@ C4Container
   }
 
   Boundary(storage, "Хранилище данных") {
-    ContainerDb(db, "База данных системы", "PostgreSQL", "История попыток, результаты проверок, метаданные и ссылки на критерии и работы в S3, очередь работ на проверку")
-    ContainerDb(files, "Хранилище файлов работ и критериев", "S3 Store", "Файлы с работами, критерии (тесты, конфиги и т.п.)")
+    ContainerDb(db, "База данных системы", "PostgreSQL", "История попыток, результаты проверок, метаданные и ссылки на критерии и работы в SeaweedFS, очередь работ на проверку")
+    ContainerDb(files, "Хранилище файлов работ и критериев", "SeaweedFS", "Файлы с работами, критерии и отчёты. Доступ по S3 API")
   }
 
   Rel(student, spa, "Отправил работу <br>на проверку")
@@ -152,8 +152,8 @@ C4Deployment
       }
     }
     Deployment_Node(filesDocker, "Контейнер хранилища файлов", "Docker Container") {
-      Deployment_Node(filesNode, "Сервер для хранения файлов", "S3 Store") {
-        ContainerDb(files, "Файловое хранилище", "S3 Store", "Работы, критерии и логи")
+      Deployment_Node(filesNode, "Сервер для хранения файлов", "SeaweedFS") {
+        ContainerDb(files, "Файловое хранилище", "SeaweedFS", "Работы, критерии и логи. Доступ по S3 API")
       }
     }
   }
