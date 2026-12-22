@@ -161,7 +161,7 @@ sequenceDiagram
   participant LMS as LMS
 
   Teacher->>Check: Отменяет задание
-  Check->>Check: Пометить текущую версию <br>задания как отменённую
+  Check->>Check: Пометить задание <br>как отменённое
   Check->>Student: Уведомление об отмене задания
 
   opt Есть работы на проверке

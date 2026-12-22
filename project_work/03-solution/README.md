@@ -22,16 +22,105 @@
 | **CriteriaVersion** – версия критериев | Неизменяемый набор критериев, созданный при настройке или изменении задания. | Принадлежит заданию; содержит критерии |
 | **AssessmentCriterion** – критерий | Одно условие проверки: тесты, лимит ресурсов, допустимый процент совпадений. Бывает основным или дополнительным. | Входит в версию критериев |
 | **Submission** – попытка | Отправленное решение: время приёма, состояние обработки, итог попытки. | Студент + задание; проверяется по одной версии критериев |
-| **CheckResult** – результат проверки | Исход одного критерия в одной попытке: состояние, выполнен ли критерий, измеренное значение, пояснение, ссылка на внешний отчёт. | Попытка + критерий |
+| **CheckResult** – результат проверки | Исход одного критерия в одной попытке: состояние, выполнен ли критерий, измеренное значение, пояснение. | Попытка + критерий |
+| **PlagiarismReport** – отчёт о совпадениях | Отчёт одной проверки на совпадения: источник (JPlag или TurnItIn), процент совпадения и ссылка на файл отчёта. | Относится к попытке; у попытки не больше одного отчёта от каждого источника |
 | **AssignmentGrade** – оценка за задание | Текущая оценка студента за задание: зачёт, незачёт или нет оценки. Хранит и рассчитанное системой значение, и значение после ручных корректировок. | Одна на пару "студент + задание" |
 | **GradeChange** – корректировка оценки | Изменение оценки в LMS: прежнее и новое значение; автор, дата и причина, если LMS их передаёт. | Относится к оценке за задание |
 | **HistoryEntry** – запись истории | Событие по студенту и заданию: приём, завершение проверки, ошибка, зачёт, корректировка. Содержит данные для отчёта на момент события: дедлайн, версию критериев, результаты и пояснения, оценку, автора и причину изменения. Записи только добавляются. | Относится к оценке за задание; ссылается на попытку или корректировку |
 
 ### Модель предметной области
 
-Диаграмма показывает сущности, их поля и связи. Сокращённые блоки с одинаковыми названиями обозначают одну и ту же сущность; полное описание полей приведено отдельно на диаграмме.
+Концептуальная модель: каждая сущность показана один раз, с бизнес-атрибутами и связями. Идентификаторы, внешние ключи и технические поля здесь не указаны. Таблицы хранения приведены в [логической модели](#логическая-модель-postgresql).
 
-![Диаграмма модели предметной области](./model_data.png)
+```mermaid
+classDiagram
+  direction LR
+  namespace Задания {
+    class Course {
+      title
+    }
+    class Assignment {
+      title
+      description
+      semester
+      deadline
+      status
+    }
+    class CriteriaVersion {
+      versionNumber
+    }
+    class AssessmentCriterion {
+      name
+      kind
+      isRequired
+      condition
+    }
+  }
+  namespace Сдача {
+    class Submission {
+      attemptNumber
+      status
+      outcome
+    }
+    class CheckResult {
+      status
+      isSatisfied
+      actualValue
+      explanation
+    }
+    class PlagiarismReport {
+      source
+      similarity
+    }
+  }
+  namespace Оценивание {
+    class AssignmentGrade {
+      automaticOutcome
+      currentOutcome
+    }
+    class GradeChange {
+      previousOutcome
+      newOutcome
+      author
+      reason
+    }
+    class HistoryEntry {
+      sequenceNumber
+      eventType
+      details
+    }
+  }
+  class User {
+    fullName
+    email
+    roles
+  }
+
+  User "0..*" --> "0..*" Course : записан на
+  Course "1" --> "0..*" Assignment : содержит
+  User "1" --> "0..*" Assignment : создаёт
+  Assignment "1" *-- "1..*" CriteriaVersion : имеет
+  CriteriaVersion "1" *-- "1..*" AssessmentCriterion : содержит
+  User "1" --> "0..*" Submission : отправляет
+  Submission "0..*" --> "1" Assignment : по заданию
+  Submission "0..*" --> "1" CriteriaVersion : проверяется по
+  Submission "1" *-- "0..*" CheckResult : получает
+  CheckResult "0..*" --> "1" AssessmentCriterion : по критерию
+  Submission "1" *-- "0..2" PlagiarismReport : имеет
+  User "1" --> "0..*" AssignmentGrade : получает
+  AssignmentGrade "0..*" --> "1" Assignment : за задание
+  AssignmentGrade "1" *-- "0..*" GradeChange : корректируется
+  AssignmentGrade "1" *-- "0..*" HistoryEntry : фиксируется в
+  HistoryEntry "0..*" --> "0..1" Submission : ссылается на
+  HistoryEntry "0..*" --> "0..1" GradeChange : ссылается на
+```
+
+Инварианты:
+
+- Для пары "студент + задание" существует не более одной оценки (AssignmentGrade).
+- AssignmentGrade создаётся при первой попытке или при первой оценке, полученной из LMS. До выставления оценки её значение отсутствует.
+- Версия критериев содержит хотя бы один основной критерий и после создания не меняется.
+- Записи истории только добавляются.
 
 ## Функциональная декомпозиция по технической структуре
 
@@ -140,7 +229,152 @@ flowchart LR
 | S3 | Код студентов, файлы критериев и тестов, отчёты и логи. |
 | RabbitMQ | Сообщения для сервиса уведомлений. |
 
+### Логическая модель PostgreSQL
 
+Логическая модель хранения в PostgreSQL. Связи на диаграмме соответствуют внешним ключам. Файлы попыток, критериев и отчётов лежат в S3, в таблицах хранятся только ключи этих файлов. Очередь проверок описана в [ADR-003](./adr/003-очередь-проверок-в-postgresql.md), записи исходящих отправок – в [ADR-004](./adr/004-надежная-отправка-результатов.md).
+
+```mermaid
+erDiagram
+  users ||--o{ courseMembers : "записан"
+  courses ||--o{ courseMembers : "включает"
+  courses ||--o{ assignments : "содержит"
+  users ||--o{ assignments : "создаёт"
+  assignments ||--|{ criteriaVersions : "имеет"
+  criteriaVersions ||--|{ criteria : "содержит"
+  users ||--o{ submissions : "отправляет"
+  assignments ||--o{ submissions : "получает"
+  criteriaVersions ||--o{ submissions : "закреплена за"
+  submissions ||--o{ checkResults : "имеет"
+  criteria ||--o{ checkResults : "проверен в"
+  submissions ||--o{ plagiarismReports : "имеет"
+  submissions ||--|{ checkJobs : "ставит в очередь"
+  users ||--o{ assignmentGrades : "получает"
+  assignments ||--o{ assignmentGrades : "оценивается"
+  assignmentGrades ||--o{ gradeChanges : "корректируется"
+  assignmentGrades ||--o{ historyEntries : "фиксируется"
+  submissions |o--o{ historyEntries : "упомянута в"
+  gradeChanges |o--o{ historyEntries : "упомянута в"
+
+  users {
+    bigint id PK
+    string lmsUserId UK
+    string fullName
+    string email
+    string roles
+  }
+  courses {
+    bigint id PK
+    string lmsCourseId UK
+    string title
+  }
+  courseMembers {
+    bigint courseId PK, FK
+    bigint userId PK, FK
+  }
+  assignments {
+    bigint id PK
+    bigint courseId FK
+    bigint teacherId FK
+    string lmsAssignmentId UK
+    string title
+    string description
+    string semester
+    timestamp deadline
+    string status
+  }
+  criteriaVersions {
+    bigint id PK
+    bigint assignmentId FK
+    int versionNumber
+  }
+  criteria {
+    bigint id PK
+    bigint criteriaVersionId FK
+    string name
+    string kind
+    boolean isRequired
+    string condition
+    string filesKey "ключ в S3"
+  }
+  submissions {
+    bigint id PK
+    bigint studentId FK
+    bigint assignmentId FK
+    bigint criteriaVersionId FK
+    int attemptNumber
+    string status
+    string outcome
+    string solutionKey "ключ в S3"
+  }
+  checkResults {
+    bigint id PK
+    bigint submissionId FK
+    bigint criterionId FK
+    string status
+    boolean isSatisfied
+    string actualValue
+    string explanation
+  }
+  plagiarismReports {
+    bigint id PK
+    bigint submissionId FK
+    string source "jplag или turnitin"
+    decimal similarity
+    string reportKey "ключ в S3"
+  }
+  assignmentGrades {
+    bigint id PK
+    bigint studentId FK
+    bigint assignmentId FK
+    string automaticOutcome
+    string currentOutcome
+  }
+  gradeChanges {
+    bigint id PK
+    bigint assignmentGradeId FK
+    string previousOutcome
+    string newOutcome
+    string author
+    string reason
+  }
+  historyEntries {
+    bigint id PK
+    bigint assignmentGradeId FK
+    bigint submissionId FK
+    bigint gradeChangeId FK
+    int sequenceNumber
+    string eventType
+    json details
+  }
+  checkJobs {
+    bigint id PK
+    bigint submissionId FK
+    string kind "tests, jplag или turnitin"
+    string status
+    int retryCount
+    string runId
+    timestamp leaseUntil
+    string lastError
+  }
+  outbox {
+    bigint id PK
+    string kind "email или lmsGrade"
+    json payload
+    string status
+    int retryCount
+  }
+```
+
+Уникальные сочетания:
+
+- assignmentGrades: studentId + assignmentId
+- criteriaVersions: assignmentId + versionNumber
+- submissions: studentId + assignmentId + attemptNumber
+- checkResults: submissionId + criterionId
+- plagiarismReports: submissionId + source
+- checkJobs: submissionId + kind
+
+На каждую попытку в очереди отдельная строка для каждого вида проверки: тесты, JPlag и TurnItIn. Поэтому повтор после сбоя затрагивает только незавершённую проверку. Таблица outbox хранит исходящие отправки и не связана внешним ключом с одной сущностью: в ней бывают и передача зачёта, и уведомление, например об отмене задания.
 
 ## Диаграмма развёртывания
 
@@ -152,7 +386,7 @@ flowchart LR
 - **Сервер данных:** PostgreSQL и S3-хранилище. Данные сохраняются отдельно от контейнеров и остаются после их пересоздания.
 - **Сервер проверок:** один диспетчер под управлением systemd. Одновременно работает до пяти воркеров. Каждый воркер — один временный Docker-контейнер для одной работы.
 
-Пять одновременных воркеров при пике 10 отправок в минуту успевают разбирать очередь, если средняя проверка одной работы занимает не больше 5 * 60 / 10 = 30 секунд. В это время входят тесты, сравнение JPlag с уже принятыми чужими сдачами и ожидание отчёта TurnItIn. Если среднее время проверки больше, очередь в последний час растёт, и требование "99% результатов за 5 минут" не выполняется. Среднее время проверки ещё не измерено, поэтому число воркеров предварительное.
+Пять одновременных воркеров при пике 10 отправок в минуту успевают разбирать очередь, если средняя проверка одной работы занимает не больше 5 * 60 / 10 = 30 секунд. В это время входят тесты, сравнение JPlag с уже принятыми попытками других студентов и ожидание отчёта TurnItIn. Если среднее время проверки больше, очередь в последний час растёт, и требование "99% результатов за 5 минут" не выполняется. Среднее время проверки ещё не измерено, поэтому число воркеров предварительное.
 
 У исполнителя отключена сеть и ограничены CPU, память и время выполнения. Доступны только файлы текущей проверки. С PostgreSQL, S3 и Docker Engine работает диспетчер. systemd перезапускает его при падении или зависании.
 
