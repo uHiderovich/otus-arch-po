@@ -58,7 +58,7 @@ C4Container
     System_Ext(email, "Сервис отправки Email", "Сервис отправки E-mail")
   }
 
-  Container(proxy, "Веб-сервер и обратный прокси", "Node.js", "Выдаёт HTML, JavaScript и CSS. Передаёт API-запросы в Backend API")
+  Container(proxy, "Веб-сервер и обратный прокси", "nginx", "Выдаёт файлы приложения, передаёт API-запросы в Backend API, завершает HTTPS")
   ContainerQueue(queue, "Очередь уведомлений", "RabbitMQ", "Уведомления для студентов")
   Container(notify, "Уведомления", "Java", "Отправка уведомлений с результатом проверки работы, об окончании проверки работы, приближении окончания дедлайна и т.п. на Email")
   Container(api, "Backend API", "Java", "Авторизация, отправка работ на проверку, управление заданиями, управление историей, взаимодействия с внешними сервисами, отправка оценки в LMS")
@@ -124,8 +124,8 @@ C4Deployment
 
   Deployment_Node(app, "Сервер приложений", "Linux") {
     Deployment_Node(webDocker, "Web Server Container", "Docker Container") {
-      Deployment_Node(webNode, "Web Server", "Node.js") {
-        Container(proxy, "Веб-сервер и обратный прокси", "Node.js", "Выдаёт HTML, JavaScript и CSS. Передаёт API-запросы в Backend API")
+      Deployment_Node(webNode, "Web Server", "nginx") {
+        Container(proxy, "Веб-сервер и обратный прокси", "nginx", "Выдаёт файлы приложения, передаёт API-запросы в Backend API, завершает HTTPS")
       }
     }
     Deployment_Node(apiDocker, "Контейнер Backend API", "Docker Container") {
