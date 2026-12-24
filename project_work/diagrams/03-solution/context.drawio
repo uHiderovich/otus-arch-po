@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="Страница-1" id="oLQH2aNPa0-sbGuDfPgB">
-        <mxGraphModel dx="1778" dy="871" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1429" dy="436" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -72,7 +72,7 @@
                         <mxPoint x="40" y="560" as="targetPoint"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="3dceXAmwQmLZY8owgLk8-72" connectable="0" parent="3dceXAmwQmLZY8owgLk8-71" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="&lt;div&gt;Входит в систему&lt;/div&gt;&lt;div&gt;и отправляет работу на проверку&lt;/div&gt;" vertex="1">
+                <mxCell id="3dceXAmwQmLZY8owgLk8-72" connectable="0" parent="3dceXAmwQmLZY8owgLk8-71" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="&lt;div&gt;Отправляет работы,&amp;nbsp;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;смотрит результаты,&lt;/span&gt;&lt;/div&gt;&lt;div&gt;возобновляет проверку после сбоя&lt;/div&gt;" vertex="1">
                     <mxGeometry relative="1" x="0.0509" as="geometry">
                         <mxPoint x="-7" y="-7" as="offset"/>
                     </mxGeometry>
@@ -83,7 +83,7 @@
                         <mxPoint x="160" y="410" as="targetPoint"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="XVA6SfYCIZkytb3MdXjT-2" connectable="0" parent="XVA6SfYCIZkytb3MdXjT-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="&lt;div&gt;Входит в систему,&lt;/div&gt;&lt;div&gt;создаёт задания,&lt;/div&gt;&lt;div&gt;задаёт критерии и дедлайн&lt;/div&gt;" vertex="1">
+                <mxCell id="XVA6SfYCIZkytb3MdXjT-2" connectable="0" parent="XVA6SfYCIZkytb3MdXjT-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="&lt;div&gt;Создаёт задания,&lt;/div&gt;&lt;div&gt;задаёт критерии и дедлайн&lt;/div&gt;" vertex="1">
                     <mxGeometry relative="1" x="0.006" y="1" as="geometry">
                         <mxPoint as="offset"/>
                     </mxGeometry>
@@ -112,7 +112,7 @@
                 <mxCell id="ZdYSHbXAh_oO53VKaNJn-5" edge="1" parent="1" source="3dceXAmwQmLZY8owgLk8-4" style="edgeStyle=none;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;" target="3dceXAmwQmLZY8owgLk8-8">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ZdYSHbXAh_oO53VKaNJn-6" connectable="0" parent="ZdYSHbXAh_oO53VKaNJn-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;Входит в систему&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;и запрашивает отчёты&lt;/span&gt;&lt;/div&gt;" vertex="1">
+                <mxCell id="ZdYSHbXAh_oO53VKaNJn-6" connectable="0" parent="ZdYSHbXAh_oO53VKaNJn-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="&lt;div&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;Запрашивает отчёты&lt;/span&gt;&lt;/div&gt;" vertex="1">
                     <mxGeometry relative="1" x="-0.0997" as="geometry">
                         <mxPoint as="offset"/>
                     </mxGeometry>
